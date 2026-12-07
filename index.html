@@ -3,73 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Narova</title>
+<title>Narova — The remote that lives on your phone</title>
+<meta name="description" content="A TV remote for Samsung and Google TV that you might actually enjoy picking up. Pay once. No subscription. No ads. No account.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&f[]=onest@400,500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light dark;
-    --ink: #1d1d1f;
-    --muted: #6e6e73;
-    --rule: rgba(0, 0, 0, 0.12);
-    --bg: #ffffff;
+  /* Obsidian Luxe (GetLayers) tokens, re-tinted to Narova's gold. One accent per screen, never two. */
+  :root{
+    --gl-bg:#0a0a0c; --gl-bg-alt:#0d1114; --gl-surface:#141419; --gl-ink:#f4f1ea;
+    --gl-ink-muted:#a8a49b; --gl-ink-subtle:#6b6862; --gl-accent:#e8bd4a; --gl-accent-ink:#0a0a0c;
+    --gl-line:#26262c; --gl-glow:#f0cb60;
+    --gl-font-display:'General Sans',ui-sans-serif,system-ui,sans-serif;
+    --gl-font-body:'Onest',ui-sans-serif,system-ui,sans-serif;
+    --gl-ease:cubic-bezier(.22,1,.36,1);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #e8e8ed;
-      --muted: #98989d;
-      --rule: rgba(255, 255, 255, 0.16);
-      --bg: #111113;
-    }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--gl-bg);color:var(--gl-ink);font:400 16px/1.6 var(--gl-font-body);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* ---- hero: one full-bleed frame, ruled into thirds, a centred band, a base rail ---- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+  .hero-media{position:absolute;inset:0;background:url(assets/room.jpg) center 28%/cover no-repeat}
+  .hero-scrim{position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(6,8,9,.78) 0%,rgba(6,8,9,.38) 30%,rgba(6,8,9,.45) 68%,rgba(8,9,10,.92) 100%)}
+  .rules{position:absolute;inset:0;pointer-events:none}
+  .rules::before,.rules::after{content:'';position:absolute;top:72px;bottom:0;width:1px;background:rgba(244,241,234,.14)}
+  .rules::before{left:clamp(16px,16vw,22%)} .rules::after{right:clamp(16px,16vw,22%)}
+  nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,5vw,48px);border-bottom:1px solid rgba(244,241,234,.14)}
+  .mark{font:600 19px var(--gl-font-display);letter-spacing:-.02em}
+  nav .links{display:flex;gap:28px;font-size:14px;color:var(--gl-ink-muted)}
+  nav .links a:hover{color:var(--gl-ink)}
+  .band{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:48px 24px}
+  h1{font:500 clamp(34px,5.2vw,64px)/1.08 var(--gl-font-display);letter-spacing:-.03em;max-width:17ch}
+  .band p{margin-top:18px;max-width:38ch;color:var(--gl-ink-muted);font-size:clamp(16px,1.4vw,19px)}
+  .cta{margin-top:34px;display:inline-flex;align-items:center;gap:10px;background:var(--gl-accent);color:var(--gl-accent-ink);
+    font:600 16px var(--gl-font-display);padding:15px 28px;border-radius:999px;transition:transform .32s var(--gl-ease)}
+  .cta:hover{transform:translateY(-1px)}
+  .cta-note{margin-top:12px;font-size:13px;color:var(--gl-ink-subtle)}
+  .rail{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid rgba(244,241,234,.14);backdrop-filter:blur(12px);background:rgba(10,10,12,.35)}
+  .rail div{padding:22px 16px;text-align:center}
+  .rail b{display:block;font:500 20px var(--gl-font-display);letter-spacing:-.02em}
+  .rail span{font-size:13px;color:var(--gl-ink-muted)}
+
+  /* ---- sections ---- */
+  section{padding:clamp(72px,10vw,128px) clamp(20px,6vw,64px);max-width:1180px;margin:0 auto}
+  .kicker{font:500 12px var(--gl-font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--gl-ink-subtle)}
+  h2{font:500 clamp(28px,3.4vw,42px)/1.12 var(--gl-font-display);letter-spacing:-.025em;margin-top:14px;max-width:22ch}
+  .lede{margin-top:16px;color:var(--gl-ink-muted);max-width:52ch}
+
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:56px}
+  .shot img{border-radius:28px;border:1px solid var(--gl-line);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+  .shot figcaption{margin-top:14px;font-size:14px;color:var(--gl-ink-muted);text-align:center}
+
+  .plans{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gl-line);
+    border:1px solid var(--gl-line);border-radius:12px;overflow:hidden}
+  .plan{background:var(--gl-bg-alt);padding:28px 22px;display:flex;flex-direction:column;gap:6px}
+  .plan h3{font:500 17px var(--gl-font-display)}
+  .plan .price{font:500 30px var(--gl-font-display);letter-spacing:-.02em;margin-top:2px}
+  .plan .per{font-size:12px;color:var(--gl-ink-subtle)}
+  .plan p{font-size:13.5px;color:var(--gl-ink-muted);margin-top:8px}
+  .plan.gold{background:linear-gradient(180deg,#16130a,#101014)}
+  .plan.gold .price{color:var(--gl-accent)}
+
+  footer{border-top:1px solid var(--gl-line);padding:36px clamp(20px,6vw,64px);display:flex;flex-wrap:wrap;gap:18px;
+    align-items:center;justify-content:space-between;color:var(--gl-ink-subtle);font-size:13px}
+  footer .links{display:flex;gap:24px}
+  footer a:hover{color:var(--gl-ink)}
+
+  /* arrival: a quiet fade-rise, once */
+  @media (prefers-reduced-motion:no-preference){
+    .band>*{opacity:0;transform:translateY(14px);animation:up .9s var(--gl-ease) forwards}
+    .band>*:nth-child(2){animation-delay:.08s}.band>*:nth-child(3){animation-delay:.16s}.band>*:nth-child(4){animation-delay:.22s}
+    @keyframes up{to{opacity:1;transform:none}}
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  @media (max-width:860px){
+    .shots{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
+    .plans{grid-template-columns:1fr 1fr}
+    .rules{display:none}
+    .rail{grid-template-columns:1fr 1fr 1fr;font-size:12px}
   }
-  main {
-    max-width: 640px;
-    padding: 3rem 1.5rem;
-    text-align: center;
-  }
-  .wordmark {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 2rem;
-  }
-  h1 {
-    font-size: 1.625rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-    margin: 0 0 2.5rem;
-  }
-  nav {
-    display: flex;
-    gap: 2rem;
-    justify-content: center;
-    font-size: 0.9375rem;
-  }
-  nav a { color: var(--muted); }
+  @media (max-width:520px){.plans{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<main>
-  <p class="wordmark">Narova</p>
-  <h1>The remote&rsquo;s gone missing again. This&nbsp;one can&rsquo;t: it&rsquo;s on your phone.</h1>
+
+<header class="hero">
+  <div class="hero-media" role="img" aria-label="A living room at dusk; the TV shows a mountain lake, and a hand holds the Narova remote on a phone"></div>
+  <div class="hero-scrim"></div>
+  <div class="rules" aria-hidden="true"></div>
   <nav>
-    <a href="privacy.html">Privacy</a>
-    <a href="support.html">Support</a>
+    <span class="links"><a href="support.html">Support</a></span>
+    <span class="mark">Narova</span>
+    <span class="links"><a href="privacy.html">Privacy</a></span>
   </nav>
-</main>
+  <div class="band">
+    <h1>The remote's gone missing again. This one can't.</h1>
+    <p>It's on your phone. A light, quiet body. Keys that rise to meet your thumb. One knurled gold dial, where it counts.</p>
+    <a class="cta" href="#plans">Coming to the App&nbsp;Store</a>
+    <span class="cta-note">For Samsung, Google&nbsp;TV and Android&nbsp;TV, over your home Wi-Fi.</span>
+  </div>
+  <div class="rail">
+    <div><b>Pay once</b><span>Nothing renews. Ever.</span></div>
+    <div><b>No ads</b><span>Nothing blinks. Nothing sells.</span></div>
+    <div><b>No account</b><span>It talks only to your TV.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="kicker">The remote</span>
+  <h2>Pick it up and it answers.</h2>
+  <p class="lede">A touch surface to swipe and click. A dial for volume, with a tap to mute. Back, Home and Menu where your thumb already expects them. Every press has a feel to it.</p>
+  <div class="shots">
+    <figure class="shot"><img src="assets/remote.jpg" alt="The Narova remote in the Lens finish, dark, connected to the living room TV" loading="lazy"><figcaption>Lens — glass over a live wallpaper.</figcaption></figure>
+    <figure class="shot"><img src="assets/more.jpg" alt="The More sheet: apps, keyboard, voice, inputs" loading="lazy"><figcaption>Apps, typing and voice, one tap away.</figcaption></figure>
+    <figure class="shot"><img src="assets/satin-light.jpg" alt="The Narova remote in the Satin finish, light" loading="lazy"><figcaption>Satin — quiet, battery-friendly, light or dark.</figcaption></figure>
+  </div>
+</section>
+
+<section id="plans">
+  <span class="kicker">Pay once. No subscription.</span>
+  <h2>Pairing is free. So are power, volume and mute.</h2>
+  <p class="lede">The full remote is a one-time purchase. Nothing renews. No account.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">$0</div><span class="per">forever</span><p>Pair a TV. Power, volume and mute, for as long as you like. A demo TV with everything open.</p></div>
+    <div class="plan"><h3>7-day pass</h3><div class="price">$2.99</div><span class="per">once · 7 days</span><p>The full remote while the real one turns up or a replacement arrives. Ends on its own.</p></div>
+    <div class="plan gold"><h3>Narova</h3><div class="price">$6.99</div><span class="per">once</span><p>Every key, typing, apps and every finish, on one TV. Yours for good.</p></div>
+    <div class="plan"><h3>Household</h3><div class="price">$14.99</div><span class="per">once</span><p>Every TV in the house, shared with your family through Family Sharing.</p></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Tom Fallon · Narova is not affiliated with any television maker or streaming service.</span>
+  <span class="links"><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="mailto:tfallon01@gmail.com">Contact</a></span>
+</footer>
+
 </body>
 </html>
