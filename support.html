@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narova — Support</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --rule: rgba(0, 0, 0, 0.12);
+    --bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8e8ed;
+      --muted: #98989d;
+      --rule: rgba(255, 255, 255, 0.16);
+      --bg: #111113;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+  .wordmark {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 3.5rem;
+  }
+  .wordmark a { color: inherit; text-decoration: none; }
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.5rem;
+  }
+  .lede {
+    color: var(--muted);
+    font-size: 1.0625rem;
+    margin: 0 0 2.5rem;
+  }
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 650;
+    margin: 2.75rem 0 0.75rem;
+  }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+  li { margin: 0 0 0.75rem; }
+  a { color: inherit; }
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="wordmark"><a href="index.html">Narova</a></p>
+
+  <h1>Support</h1>
+  <p class="lede">Narova is a remote for Samsung and Google&nbsp;TV / Android&nbsp;TV televisions, on your own Wi-Fi.</p>
+
+  <h2>If the TV doesn&rsquo;t appear, or won&rsquo;t respond</h2>
+  <ul>
+    <li>Your phone and the TV must be on the same Wi-Fi network. Guest networks and VPNs usually keep them apart.</li>
+    <li>Narova needs the Local Network permission. Check Settings&nbsp;&rsaquo;&nbsp;Privacy &amp; Security&nbsp;&rsaquo;&nbsp;Local Network, and make sure Narova is on.</li>
+    <li>Samsung: the first time you connect, the TV asks on its own screen. Choose Allow.</li>
+    <li>Google&nbsp;TV / Android&nbsp;TV: the TV shows a short code the first time. Type it into Narova and you&rsquo;re paired.</li>
+  </ul>
+
+  <h2>Still stuck?</h2>
+  <p>Write to <a href="mailto:tfallon01@gmail.com">tfallon01@gmail.com</a> and say which TV you have. Replies come from the person who made the app.</p>
+
+  <footer>&copy; 2026 Tom Fallon &middot; <a href="privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>
