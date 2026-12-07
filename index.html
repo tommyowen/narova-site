@@ -40,12 +40,18 @@
   nav .links a:hover{color:var(--gl-ink)}
   .band{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:48px 24px}
-  h1{font:500 clamp(34px,5.2vw,64px)/1.08 var(--gl-font-display);letter-spacing:-.03em;max-width:17ch}
-  .band p{margin-top:18px;max-width:38ch;color:var(--gl-ink-muted);font-size:clamp(16px,1.4vw,19px)}
+  /* a soft dark pool behind the copy — the TV picture and the phone are too bright for bare text */
+  .band::before{content:'';position:absolute;inset:-6% 0;z-index:-1;pointer-events:none;
+    background:radial-gradient(58% 54% at 50% 48%,rgba(6,8,9,.68) 0%,rgba(6,8,9,.42) 55%,transparent 78%)}
+  h1{font:500 clamp(34px,5.2vw,64px)/1.08 var(--gl-font-display);letter-spacing:-.03em;max-width:17ch;
+    text-shadow:0 2px 24px rgba(6,8,9,.8)}
+  .band p{margin-top:18px;max-width:38ch;color:rgba(244,241,234,.94);font-size:clamp(16px,1.4vw,19px);
+    text-shadow:0 1px 14px rgba(6,8,9,.95)}
   .cta{margin-top:34px;display:inline-flex;align-items:center;gap:10px;background:var(--gl-accent);color:var(--gl-accent-ink);
     font:600 16px var(--gl-font-display);padding:15px 28px;border-radius:999px;transition:transform .32s var(--gl-ease)}
   .cta:hover{transform:translateY(-1px)}
-  .cta-note{margin-top:12px;font-size:14px;color:rgba(244,241,234,.82);text-shadow:0 1px 10px rgba(6,8,9,.9)}   /* reads over the photo — the subtle grey got lost */
+  .cta-note{margin-top:12px;font-size:14px;font-weight:500;color:rgba(244,241,234,.96);
+    text-shadow:0 1px 12px rgba(6,8,9,.95);padding:6px 14px;border-radius:999px;background:rgba(6,8,9,.45)}   /* its own quiet chip — it sits right on the bright phone */
   .rail{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);
     border-top:1px solid rgba(244,241,234,.14);backdrop-filter:blur(12px);background:rgba(10,10,12,.35)}
   .rail div{padding:22px 16px;text-align:center}
